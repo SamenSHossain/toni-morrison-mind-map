@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Morrison Background Demo Controls</title>
+  <style>
+    :root {
+      --bg-opacity: 0.95;
+      --overlay-darkness: 0.18;
+      --map-glow: 0.16;
+    }
+    html, body { height: 100%; margin: 0; background: #0d0b0a; color: #e7dccd; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .page {
+      position: relative;
+      min-height: 100%;
+      overflow: hidden;
+    }
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-image: url("./morrison-concept-1-roots-river.svg");
+      background-size: cover;
+      background-position: center;
+      opacity: var(--bg-opacity);
+      filter: saturate(0.95) contrast(1.03);
+      transition: opacity 180ms ease;
+      z-index: 0;
+    }
+    .veil {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 6, var(--overlay-darkness));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .mock-map {
+      position: relative;
+      z-index: 2;
+      width: min(1200px, 92vw);
+      height: min(760px, 78vh);
+      margin: 7vh auto;
+      border: 1px solid rgba(244, 229, 211, 0.24);
+      border-radius: 16px;
+      background: rgba(11, 10, 9, 0.42);
+      box-shadow: 0 0 0 1px rgba(225, 206, 186, 0.08) inset, 0 0 140px rgba(230, 210, 189, var(--map-glow));
+      backdrop-filter: blur(2px);
+    }
+    .controls {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      z-index: 3;
+      width: 290px;
+      background: rgba(20, 17, 15, 0.86);
+      border: 1px solid rgba(238, 219, 198, 0.26);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .controls h3 { margin: 0 0 10px 0; font-size: 14px; letter-spacing: 0.03em; }
+    .controls label { display: block; margin-top: 10px; font-size: 12px; color: #d6c6b1; }
+    .controls input, .controls select {
+      width: 100%;
+      margin-top: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      color: #eadcc8;
+      border: 1px solid rgba(234, 220, 200, 0.3);
+      border-radius: 8px;
+      padding: 7px 8px;
+      box-sizing: border-box;
+    }
+    .hint { font-size: 11px; color: #b9a88f; margin-top: 8px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg" id="bg"></div>
+    <div class="veil" id="veil"></div>
+    <div class="mock-map"></div>
+
+    <div class="controls">
+      <h3>Morrison Background Controls</h3>
+      <label for="concept">Concept</label>
+      <select id="concept">
+        <option value="./morrison-concept-1-roots-river.svg">Concept 1: Roots + River</option>
+        <option value="./morrison-concept-2-quilt-archive.svg">Concept 2: Quilt + Archive</option>
+        <option value="./morrison-concept-3-orbital-memory.svg">Concept 3: Orbital Memory</option>
+      </select>
+
+      <label for="opacity">Background Opacity</label>
+      <input id="opacity" type="range" min="0.25" max="1" step="0.01" value="0.95" />
+
+      <label for="darkness">Readability Veil</label>
+      <input id="darkness" type="range" min="0" max="0.45" step="0.01" value="0.18" />
+
+      <label for="glow">Center Glow Intensity</label>
+      <input id="glow" type="range" min="0.04" max="0.35" step="0.01" value="0.16" />
+
+      <p class="hint">Tip: use lower opacity + slightly higher veil for dense node graphs.</p>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const bg = document.getElementById("bg");
+    const concept = document.getElementById("concept");
+    const opacity = document.getElementById("opacity");
+    const darkness = document.getElementById("darkness");
+    const glow = document.getElementById("glow");
+
+    concept.addEventListener("change", () => {
+      bg.style.backgroundImage = `url("${concept.value}")`;
+    });
+    opacity.addEventListener("input", () => root.style.setProperty("--bg-opacity", opacity.value));
+    darkness.addEventListener("input", () => root.style.setProperty("--overlay-darkness", darkness.value));
+    glow.addEventListener("input", () => root.style.setProperty("--map-glow", glow.value));
+  </script>
+</body>
+</html>

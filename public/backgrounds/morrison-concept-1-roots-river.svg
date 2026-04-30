@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0908"/>
+      <stop offset="45%" stop-color="#15100e"/>
+      <stop offset="100%" stop-color="#1a1613"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#d8c8ae" stop-opacity="0.13"/>
+      <stop offset="55%" stop-color="#8f7a63" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a4f55" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#5d7f8a" stop-opacity="0.17"/>
+      <stop offset="100%" stop-color="#2f454d" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="paper" width="220" height="220" patternUnits="userSpaceOnUse">
+      <rect width="220" height="220" fill="none"/>
+      <path d="M0 42 L220 37 M0 102 L220 108 M0 164 L220 154" stroke="#b9a58d" stroke-opacity="0.05" stroke-width="1.2"/>
+      <path d="M20 0 L16 220 M118 0 L121 220 M204 0 L199 220" stroke="#a68f74" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <style>
+      .drift-a { animation: driftA 26s ease-in-out infinite alternate; }
+      .drift-b { animation: driftB 32s ease-in-out infinite alternate; }
+      .shimmer { animation: shimmer 14s ease-in-out infinite; }
+      @keyframes driftA { from { transform: translateY(0px) translateX(0px); } to { transform: translateY(-18px) translateX(12px); } }
+      @keyframes driftB { from { transform: translateY(0px) translateX(0px); } to { transform: translateY(16px) translateX(-10px); } }
+      @keyframes shimmer { 0%,100% { opacity: .22; } 50% { opacity: .34; } }
+    </style>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <rect width="3840" height="2160" fill="url(#paper)" opacity="0.42"/>
+  <ellipse cx="1920" cy="1080" rx="1520" ry="760" fill="url(#centerGlow)"/>
+
+  <!-- Rivers -->
+  <g class="drift-a">
+    <path d="M-120 1560 C420 1350, 760 1710, 1260 1510 C1710 1330, 2070 1510, 2440 1390 C2880 1240, 3400 1480, 3960 1320 L3960 2160 L-120 2160 Z" fill="url(#river)"/>
+    <path d="M-160 1710 C360 1510, 840 1800, 1320 1650 C1730 1520, 2190 1690, 2650 1560 C3110 1430, 3520 1670, 3980 1540" stroke="#7ba0aa" stroke-opacity="0.11" stroke-width="5" fill="none"/>
+  </g>
+
+  <!-- Tree and roots -->
+  <g class="drift-b" opacity="0.45">
+    <path d="M430 200 C540 380, 580 650, 530 940 C500 1110, 540 1240, 700 1420" stroke="#79614d" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M530 940 C430 1050, 330 1210, 230 1360 M560 980 C690 1130, 810 1220, 1020 1320 M560 1010 C520 1260, 410 1450, 360 1690 M700 1420 C980 1530, 1290 1600, 1530 1750" stroke="#8f735c" stroke-opacity="0.4" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M380 420 C560 360, 760 420, 900 540 M350 540 C620 470, 940 530, 1110 700 M300 680 C610 600, 980 700, 1220 870" stroke="#9a846f" stroke-opacity="0.22" stroke-width="8" fill="none"/>
+  </g>
+
+  <!-- Spectral presences -->
+  <g filter="url(#soft)" opacity="0.22">
+    <ellipse cx="2980" cy="640" rx="150" ry="300" fill="#d4c2aa"/>
+    <ellipse cx="3210" cy="760" rx="120" ry="220" fill="#c2b097"/>
+    <ellipse cx="2750" cy="840" rx="95" ry="180" fill="#baa78f"/>
+  </g>
+
+  <!-- Faint birds / flight -->
+  <g class="shimmer" fill="none" stroke="#b9a892" stroke-opacity="0.24" stroke-width="4">
+    <path d="M2860 370 q40 -30 80 0 q40 -30 80 0"/>
+    <path d="M3030 300 q34 -24 68 0 q34 -24 68 0"/>
+    <path d="M3210 430 q46 -32 92 0 q46 -32 92 0"/>
+  </g>
+
+  <!-- Quilt / scar textures -->
+  <g opacity="0.14">
+    <path d="M3460 1540 l120 -90 l140 120 l-130 120 z M3300 1700 l110 -80 l130 110 l-115 112 z" fill="none" stroke="#c7b299" stroke-width="3"/>
+    <path d="M90 1500 C220 1470, 300 1540, 420 1490 C520 1450, 660 1500, 760 1460" stroke="#9e7f69" stroke-width="3" stroke-opacity="0.42" fill="none"/>
+    <path d="M110 1580 C250 1550, 360 1620, 490 1570 C620 1520, 760 1570, 900 1530" stroke="#9e7f69" stroke-width="2.2" stroke-opacity="0.34" fill="none"/>
+  </g>
+
+  <!-- Center readability veil -->
+  <rect x="850" y="430" width="2140" height="1300" fill="#11100e" opacity="0.12"/>
+</svg>
